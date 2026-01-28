@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Home</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <section class="banner">
+  <div class="banner-content">
+    <h1>Welcome to E-Shop</h1>
+    <p>Best Fashion • Best Prices • Best Quality</p>
+    <a href="Products.html" class="banner-btn">Shop Now</a>
+  </div>
+</section>
+
+<header>
+    
+    
+  <h2>E-Shop</h2>
+  <nav>
+    <a href="home.html">Home</a>
+    <a href="products.html">Products</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="cart.html">🛒 <span id="cart-count">0</span></a>
+  </nav>
+
+</header>
+
+<h1 style="margin:100px;text-align:center">
+Welcome to E-Shop
+</h1>
+
+<section id="product1">
+  <h2 style="text-align: center;">Featured Products</h2>
+<section class="categories">
+        <div class="category-card">
+            <img src="https://www.bing.com/th/id/OIP.H4zV5hAF0ypuiO9_U8dKiAHaE8?w=296&h=211&c=8&rs=1&qlt=90&r=0&o=6&cb=defcache1&dpr=1.3&pid=3.1&rm=2&defcache=1">
+            <h2>Smart Watch</h2>
+            <a href="Products.html" class="btn">View All Products</a>
+        </div>
+
+        <div class="category-card">
+            <img src="https://th.bing.com/th/id/OIP.z86xJR6TqyGib6J24Ne_HAHaE8?w=306&h=204&c=7&r=0&o=7&cb=defcache2&dpr=1.3&pid=1.7&rm=3&defcache=1" alt="Shoes">
+            <h2>Wireless Headphone</h2>
+            <a href="Products.html" class="btn">View All Productst</a>
+        </div>
+
+        <div class="category-card">
+            <img src="https://static.vecteezy.com/system/resources/previews/035/777/896/non_2x/ai-generated-an-orange-and-blue-pair-of-sneakers-with-blue-laces-free-photo.jpg" alt="">
+       <h2>Shoes</h2>
+            <a href="Products.html" class="btn">View All Products</a>
+          </div>
+
+        <div class="category-card">
+            <img src="https://th.bing.com/th/id/OIP.9Utlryiasl5IsI_on1lbEAHaHa?w=206&h=206&c=7&r=0&o=7&cb=defcache2&dpr=1.3&pid=1.7&rm=3&defcache=1" alt="Makeup">
+            <h2>Purse</h2>
+            <a href="Products.html" class="btn">View All Products</a>
+        </div>
+      </div>
+    </section>
+                         
+
+
+ <footer class="footer">
+  <div class="footer-container">
+
+    <div class="footer-box">
+      <h3>E-Shop</h3>
+      <p>Your one-stop shop for fashion & accessories.</p>
+    </div>
+
+    <div class="footer-box">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="home.html">Home</a></li>
+        <li><a href="Products.html">Products</a></li>
+        <li><a href="About.html">About</a></li>
+        <li><a href="Contact.html">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-box">
+      <h3>Contact</h3>
+      <p>Email: amna33562306@gmail.com</p>
+      <p>Phone: +92 3282092059</p>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    © 2026 E-Shop | All Rights Reserved
+  </div>
+ </footer>
+
+<script>
+function getCart(){
+  return JSON.parse(localStorage.getItem("cart")) || [];
+}
+function updateCartCount(){
+  let cart = getCart();
+  let count = 0;
+  cart.forEach(i => count += i.qty);
+  document.getElementById("cart-count").innerText = count;
+}
+updateCartCount();
+</script>
+
+</body>
+</html>

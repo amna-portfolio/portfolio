@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head><title>Checkout</title></head>
+<body>
+
+<h2>Order Summary</h2>
+<div id="summary"></div>
+<h3 id="total"></h3>
+
+<button onclick="placeOrder()">Place Order</button>
+
+<script>
+let cart=JSON.parse(localStorage.getItem("cart"))||[];
+let sum=document.getElementById("summary");
+let total=0;
+
+cart.forEach(i=>{
+ total+=i.price*i.qty;
+ sum.innerHTML+=`${i.name} × ${i.qty}<br>`;
+});
+document.getElementById("total").innerText="Total $"+total;
+
+function placeOrder(){
+ localStorage.removeItem("cart");
+ alert("Order placed successfully!");
+ window.location="home.html";
+}
+</script>
+
+</body>
+</html>

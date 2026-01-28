@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Cart</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2>My Cart</h2>
+<div id="items"></div>
+<h3 id="total"></h3>
+<a href="checkout.html">Checkout</a>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let items = document.getElementById("items");
+let total = 0;
+
+function removeItem(id){
+ cart = cart.filter(i=>i.id!==id);
+ localStorage.setItem("cart",JSON.stringify(cart));
+ location.reload();
+}
+
+cart.forEach(i=>{
+ total += i.price*i.qty;
+ items.innerHTML+=`
+ <div>
+  <img src="${i.image}" width="70">
+  <b>${i.name}</b>
+  Qty: ${i.qty}
+  <button onclick="removeItem(${i.id})">Remove</button>
+ </div>
+ `;
+});
+document.getElementById("total").innerText="Total: $"+total;
+</script>
+
+</body>
+</html>

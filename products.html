@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Products</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.toast{
+ position:fixed;top:20px;left:50%;
+ transform:translateX(-50%);
+ background:green;color:white;
+ padding:10px 20px;border-radius:5px;
+ opacity:0;transition:.3s;
+}
+.toast.show{opacity:1}
+.product{border:1px solid #ccc;padding:10px}
+</style>
+</head>
+
+<body>
+
+      <section class="products-banner">
+  <div class="products-banner-content">
+    <h1>Our Products</h1>
+    <p>Discover the best quality items at best prices</p>
+  </div>
+</section>
+
+<header>
+  
+
+  <a href="home.html">Home</a>
+  <a href="products.html">Products</a>
+  <a href="cart.html">🛒 <span id="cart-count">0</span></a>
+</header>
+
+<div id="toast" class="toast">Added to cart</div>
+
+<div class="grid">
+
+<script>
+const products = [
+{id:1,name:"Mobile Pouch",price:79,image:"R.jpg"},
+{id:2,name:"Ladies Frock",price:79,image:"images.jpg"},
+{id:3,name:"Sandal",price:79,image:"sandle.jpg"},
+{id:4,name:"3 Piece Suit",price:79,image:"dress.jpg"},
+{id:5,name:"Handbag",price:79,image:"perse1.png"},
+{id:6,name:"Handbag",price:79,image:"perse (2).png"},
+{id:7,name:"Jewellery",price:79,image:"images (21).jpg"},
+{id:8,name:"Jewellery",price:79,image:"images (20).jpg"},
+{id:9,name:"Glasses",price:79,image:"images (19).jpg"},
+{id:10,name:"Shoes",price:79,image:"images (18).jpg"},
+{id:11,name:"Watch",price:79,image:"download (10).jpg"},
+{id:12,name:"Couple Watch",price:79,image:"download (11).jpg"},
+{id:13,name:"iPhone",price:79,image:"th.webp"},
+{id:14,name:"Purse",price:79,image:"pur.jpg"},
+{id:15,name:"Decor",price:79,image:"decor.jpg"},
+{id:16,name:"Bear",price:79,image:"83toy.jpg"},
+];
+
+products.forEach(p=>{
+ document.write(`
+  <div class="product">
+   <img src="${p.image}" width="120">
+   <h3>${p.name}</h3>
+   <p>$${p.price}</p>
+   <button onclick="addToCart(${p.id},'${p.name}',${p.price},'${p.image}')">
+   Add to Cart</button>
+  </div>
+ `)
+});
+
+function getCart(){
+ return JSON.parse(localStorage.getItem("cart")) || [];
+}
+function saveCart(c){localStorage.setItem("cart",JSON.stringify(c))}
+function updateCartCount(){
+ let cart=getCart(),c=0;
+ cart.forEach(i=>c+=i.qty);
+ document.getElementById("cart-count").innerText=c;
+}
+function toast(){
+ let t=document.getElementById("toast");
+ t.classList.add("show");
+ setTimeout(()=>t.classList.remove("show"),1500);
+}
+function addToCart(id,name,price,image){
+ let cart=getCart();
+ let item=cart.find(i=>i.id===id);
+ if(item) item.qty++;
+ else cart.push({id,name,price,image,qty:1});
+ saveCart(cart);updateCartCount();toast();
+}
+updateCartCount();
+</script>
+</div>
+
+
+
+
+
+
+
+<footer class="footer">
+  <div class="footer-container">
+
+    <div class="footer-box">
+      <h3>E-Shop</h3>
+      <p>Your one-stop shop for fashion & accessories.</p>
+    </div>
+
+    <div class="footer-box">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="home.html">Home</a></li>
+        <li><a href="Products.html">Products</a></li>
+        <li><a href="About.html">About</a></li>
+        <li><a href="Contact.html">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-box">
+      <h3>Contact</h3>
+      <p>Email: amna33562306@gmail.com</p>
+      <p>Phone: +92 3282092059</p>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    © 2026 E-Shop | All Rights Reserved
+  </div>
+ </footer>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</body>
+</html>

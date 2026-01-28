@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Web Developer Landing Page</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+ font-family:Segoe UI,Tahoma,sans-serif;
+ background:linear-gradient(135deg,#667eea,#764ba2);
+ color:#fff;
+}
+
+header{
+ padding:80px 20px;
+ text-align:center;
+}
+header h1{
+ font-size:46px;
+ margin-bottom:15px;
+}
+header p{
+ font-size:18px;
+ opacity:.9;
+}
+
+.btn{
+ display:inline-block;
+ margin-top:25px;
+ padding:14px 26px;
+ background:#25D366;
+ color:#fff;
+ border-radius:30px;
+ text-decoration:none;
+ font-size:18px;
+ font-weight:bold;
+ transition:.3s;
+}
+.btn:hover{background:#1ebe5d}
+
+section{
+ padding:70px 20px;
+ text-align:center;
+ background:#f4f4f4;
+ color:#333;
+}
+section h2{
+ font-size:32px;
+ margin-bottom:40px;
+}
+
+.services{
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:center;
+ gap:25px;
+}
+.service{
+ background:#fff;
+ padding:25px;
+ width:260px;
+ border-radius:18px;
+ box-shadow:0 10px 25px rgba(0,0,0,.15);
+}
+.service h3{margin-bottom:10px}
+
+footer{
+ background:#121212;
+ padding:30px 20px;
+ text-align:center;
+}
+
+/* Floating WhatsApp */
+.whatsapp-float{
+ position:fixed;
+ bottom:20px;
+ right:20px;
+ background:#25D366;
+ color:#fff;
+ padding:14px 20px;
+ border-radius:50px;
+ font-weight:bold;
+ text-decoration:none;
+ box-shadow:0 8px 20px rgba(0,0,0,.3);
+}
+.whatsapp-float:hover{background:#1ebe5d}
+
+@media(max-width:600px){
+ header h1{font-size:32px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>I Build Modern Websites</h1>
+<p>HTML • CSS • JavaScript Front-End Developer</p>
+<a class="btn" href="https://wa.me/923282092059?text=Hello%20I%20need%20a%20website" target="_blank">
+ Contact Me on WhatsApp
+</a>
+</header>
+
+<section>
+<h2>My Services</h2>
+<div class="services">
+ <div class="service">
+  <h3>Landing Pages</h3>
+  <p>Fast, clean and responsive landing pages.</p>
+ </div>
+ <div class="service">
+  <h3>Business Websites</h3>
+  <p>Professional websites for small businesses.</p>
+ </div>
+ <div class="service">
+  <h3>UI Design</h3>
+  <p>Modern and user-friendly web interfaces.</p>
+ </div>
+</div>
+</section>
+
+<footer>
+<p>© 2026 Amna | Front-End Web Developer</p>
+</footer>
+
+<a href="https://wa.me/923282092059" target="_blank" class="whatsapp-float">💬 WhatsApp</a>
+
+</body>
+</html>
